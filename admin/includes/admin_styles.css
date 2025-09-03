@@ -1,0 +1,441 @@
+/* ==========================================================================
+   ESTILOS UNIFICADOS PARA EL PANEL DE ADMINISTRACIÓN
+   Archivo: admin_styles.css
+   Propósito: Consistencia visual en todas las páginas del admin
+   ========================================================================== */
+
+/* Variables CSS para consistencia de colores */
+:root {
+    --ug-blue: #003057;
+    --ug-gold: #F2A900;
+    --ug-light-blue: #e6f0f7;
+    --ug-light-gold: #fff8e6;
+    --ug-gray: #f8f9fa;
+    --text-dark: #2d3436;
+    --text-light: #636e72;
+    --border-color: #e9ecef;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --info-color: #17a2b8;
+    --white: #ffffff;
+    --shadow-sm: 0 2px 5px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+/* Estilos base del cuerpo */
+body {
+    background-color: var(--ug-gray);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-dark);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Navbar unificado */
+.navbar {
+    background: linear-gradient(135deg, var(--ug-blue) 0%, #004d5c 100%);
+    box-shadow: var(--shadow-md);
+    padding: 0.5rem 1rem;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: white !important;
+    font-size: 1.3rem;
+    transition: var(--transition);
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.navbar-brand span {
+    color: var(--ug-gold);
+}
+
+/* Sidebar unificado */
+.sidebar {
+    background-color: var(--white);
+    box-shadow: var(--shadow-sm);
+    padding: 20px 0;
+    height: calc(100vh - 56px);
+    position: sticky;
+    top: 56px;
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar-link {
+    display: block;
+    padding: 12px 20px;
+    color: var(--text-dark);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.sidebar-link:hover {
+    background-color: var(--ug-light-blue);
+    border-left-color: var(--ug-blue);
+    color: var(--ug-blue);
+    text-decoration: none;
+    transform: translateX(5px);
+}
+
+.sidebar-link.active {
+    background-color: var(--ug-light-blue);
+    border-left-color: var(--ug-blue);
+    color: var(--ug-blue);
+    font-weight: 600;
+}
+
+.sidebar-link i {
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* Contenido principal */
+.content {
+    padding: 25px;
+    background-color: var(--ug-gray);
+}
+
+/* Cards unificados */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 25px;
+    background-color: var(--white);
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--ug-blue) 0%, #004d5c 100%);
+    color: white;
+    border-radius: 12px 12px 0 0 !important;
+    padding: 18px 20px;
+    border-bottom: none;
+}
+
+.card-header h5 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.card-body {
+    padding: 20px;
+    background-color: var(--white);
+}
+
+/* Métricas/Estadísticas unificadas */
+.stat-card {
+    text-align: center;
+    padding: 25px 20px;
+    background-color: var(--white);
+    border-radius: 12px;
+    transition: var(--transition);
+    height: 100%;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-card i {
+    font-size: 2.5rem;
+    color: var(--ug-blue);
+    margin-bottom: 15px;
+    display: block;
+}
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--ug-blue);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.stat-card .stat-label {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Tablas unificadas */
+.table {
+    margin-bottom: 0;
+    background-color: var(--white);
+}
+
+.table th {
+    background-color: var(--ug-light-blue);
+    color: var(--ug-blue);
+    font-weight: 600;
+    border: none;
+    padding: 18px 15px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.table td {
+    padding: 18px 15px;
+    vertical-align: middle;
+    border-color: var(--border-color);
+    background-color: var(--white);
+    transition: var(--transition);
+}
+
+.table-hover tbody tr {
+    background-color: var(--white);
+    transition: var(--transition);
+}
+
+.table-hover tbody tr:hover {
+    background-color: var(--ug-light-blue) !important;
+    transform: scale(1.01);
+    box-shadow: var(--shadow-sm);
+}
+
+.table-responsive {
+    border-radius: 8px;
+    background-color: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Avatares de usuario */
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ug-blue) 0%, #004d5c 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 12px;
+    font-size: 1.1rem;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Badges unificados */
+.badge {
+    font-size: 0.75rem;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.badge-institucional {
+    background-color: var(--ug-blue);
+    color: white;
+}
+
+.badge-externo {
+    background-color: var(--ug-gold);
+    color: var(--ug-blue);
+}
+
+.badge-superadmin {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.badge-admin {
+    background-color: var(--info-color);
+    color: white;
+}
+
+.badge-permiso {
+    background-color: var(--ug-blue);
+    color: white;
+    margin: 2px;
+    font-size: 0.7rem;
+}
+
+/* Botones unificados */
+.btn-primary {
+    background: linear-gradient(135deg, var(--ug-blue) 0%, #004d5c 100%);
+    border-color: var(--ug-blue);
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #002040 0%, #003040 100%);
+    border-color: #002040;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-gold {
+    background-color: var(--ug-gold);
+    border-color: var(--ug-gold);
+    color: var(--ug-blue);
+    font-weight: 500;
+    border-radius: 25px;
+    transition: var(--transition);
+}
+
+.btn-gold:hover {
+    background-color: #e09800;
+    border-color: #e09800;
+    color: var(--ug-blue);
+    transform: translateY(-2px);
+}
+
+.btn-group .btn {
+    margin: 0 2px;
+    border-radius: 20px;
+}
+
+/* Modales */
+.modal-header {
+    background: linear-gradient(135deg, var(--ug-blue) 0%, #004d5c 100%);
+    color: white;
+    border-radius: 12px 12px 0 0;
+}
+
+.modal-content {
+    border-radius: 12px;
+    border: none;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Formularios */
+.form-check-input:checked {
+    background-color: var(--ug-blue);
+    border-color: var(--ug-blue);
+}
+
+.form-control:focus {
+    border-color: var(--ug-blue);
+    box-shadow: 0 0 0 0.2rem rgba(0, 48, 87, 0.25);
+}
+
+/* Alertas */
+.alert {
+    border-radius: 10px;
+    border: none;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Contenedores de permisos */
+.permisos-container {
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: var(--white);
+}
+
+.permiso-group {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    padding: 15px;
+    background-color: var(--white);
+}
+
+.permiso-group h6 {
+    color: var(--ug-blue);
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .content {
+        padding: 15px;
+    }
+    
+    .stat-card {
+        padding: 20px 15px;
+    }
+    
+    .card-header {
+        padding: 15px;
+    }
+    
+    .table th,
+    .table td {
+        padding: 12px 10px;
+    }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Estilos para impresión */
+@media print {
+    .navbar, .sidebar, .btn-toolbar, .card-header button, .modal, .btn-group, .alert {
+        display: none !important;
+    }
+    
+    body {
+        background-color: white;
+        padding: 20px;
+    }
+    
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        margin-bottom: 20px;
+        background-color: white;
+    }
+    
+    .content {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    .table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+    
+    .table th, .table td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        background-color: white !important;
+    }
+}
